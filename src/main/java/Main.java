@@ -21,7 +21,7 @@ public class Main {
                 29.1245,
                 1250.5,
                 142.3,
-                87.0,
+                87,
                 85,
                 92,
                 FlightMode.AUTO,

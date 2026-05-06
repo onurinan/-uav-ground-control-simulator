@@ -23,19 +23,36 @@ public class TelemetryData {
 
     private LocalDateTime timestamp;
 
+    private static void validateRange(
+            int value,
+            int minInclusive,
+            int maxInclusive,
+            String fieldName
+    ) {
+        if (value < minInclusive || value > maxInclusive) {
+            throw new IllegalArgumentException(
+                    "%s must be between %d and %d".formatted(fieldName, minInclusive, maxInclusive)
+            );
+        }
+    }
+
     public TelemetryData(
             String uavId,
             double latitude,
             double longitude,
             double altitudeMeters,
             double groundSpeedKmh,
-            double headingDegrees,
+            int headingDegrees,
             int batteryPercentage,
             int linkQualityPercentage,
             FlightMode flightMode,
             GpsStatus gpsStatus,
             LocalDateTime timestamp
     ){
+        validateRange(batteryPercentage, 0, 100, "Battery percentage");
+        validateRange(linkQualityPercentage, 0, 100, "Link quality percentage");
+        validateRange(headingDegrees, 0, 359, "Heading");
+
         this.uavId = uavId;
         this.latitude = latitude;
         this.longitude = longitude;
