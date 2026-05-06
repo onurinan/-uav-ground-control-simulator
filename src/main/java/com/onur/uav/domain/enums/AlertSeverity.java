@@ -1,4 +1,7 @@
 package com.onur.uav.domain.enums;
 
-public class AlertSeverity {
+public enum AlertSeverity {
+    INFO,
+    WARNING,
+    CRITICAL
 }
