@@ -1,9 +1,6 @@
-import com.onur.uav.domain.enums.FlightMode;
-import com.onur.uav.domain.enums.GpsStatus;
+import com.onur.uav.application.service.TelemetrySimulator;
 import com.onur.uav.domain.model.TelemetryData;
 import com.onur.uav.domain.model.Uav;
-
-import java.time.LocalDateTime;
 
 public class Main {
     public static void main(String[] args) {
@@ -15,19 +12,8 @@ public class Main {
                 true
         );
 
-        TelemetryData telemetryData = new TelemetryData(
-                uav.getId(),
-                40.9923,
-                29.1245,
-                1250.5,
-                142.3,
-                87,
-                85,
-                92,
-                FlightMode.AUTO,
-                GpsStatus.LOCKED,
-                LocalDateTime.now()
-        );
+        TelemetrySimulator telemetrySimulator = new TelemetrySimulator();
+        TelemetryData telemetryData = telemetrySimulator.generate(uav);
 
         System.out.println(formatUavInfo(uav));
         System.out.println(formatTelemetryInfo(telemetryData));
