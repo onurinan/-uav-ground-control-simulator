@@ -69,10 +69,15 @@ public class TelemetrySimulator {
         return FlightMode.values()[random.nextInt(FlightMode.values().length)];
     }
 
-    private GpsStatus generateGpsStatus(int linkQualityPercentage){
-        if(linkQualityPercentage < 25){
+    private GpsStatus generateGpsStatus(int linkQualityPercentage) {
+        if (linkQualityPercentage < 25) {
+            return GpsStatus.LOST;
+        }
+
+        if (linkQualityPercentage < 45) {
             return GpsStatus.WEAK;
         }
+
         return GpsStatus.LOCKED;
     }
 }
