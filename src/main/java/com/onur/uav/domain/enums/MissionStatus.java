@@ -1,4 +1,10 @@
 package com.onur.uav.domain.enums;
 
-public class MissionStatus {
+public enum MissionStatus {
+    PLANNED,
+    UPLOADED,
+    IN_PROGRESS,
+    PAUSED,
+    COMPLETED,
+    ABORTED
 }
