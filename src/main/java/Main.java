@@ -1,8 +1,7 @@
 import com.onur.uav.application.service.AlertService;
+import com.onur.uav.application.service.MissionService;
 import com.onur.uav.application.service.TelemetrySimulator;
-import com.onur.uav.domain.model.Alert;
-import com.onur.uav.domain.model.TelemetryData;
-import com.onur.uav.domain.model.Uav;
+import com.onur.uav.domain.model.*;
 
 import java.util.List;
 
@@ -18,8 +17,19 @@ public class Main {
 
         TelemetrySimulator telemetrySimulator = new TelemetrySimulator();
         AlertService alertService = new AlertService();
+        MissionService missionService = new MissionService();
+
+        Mission mission = missionService.createMission("Training Area Patrol", uav.getId());
+
+        missionService.addWaypoint(mission, new Waypoint("WP-001", 40.9923, 29.1245, 1200.0, 1));
+        missionService.addWaypoint(mission, new Waypoint("WP-002", 40.9975, 29.1290, 1300.0, 2));
+        missionService.addWaypoint(mission, new Waypoint("WP-003", 41.0020, 29.1340, 1250.0, 3));
+
+        missionService.uploadMission(mission);
+        missionService.startMission(mission);
 
         System.out.println(formatUavInfo(uav));
+        System.out.println(formatMissionInfo(mission, missionService.getOrderedWaypoints(mission)));
 
         TelemetryData telemetryData = telemetrySimulator.generate(uav);
         List<Alert> alerts = alertService.evaluate(telemetryData);
@@ -40,6 +50,43 @@ public class Main {
                 uav.getModel(),
                 uav.isActive()
         );
+    }
+
+    private static String formatMissionInfo(Mission mission, List<Waypoint> waypoints){
+        StringBuilder builder = new StringBuilder();
+
+        builder.append("""
+                ---------- MISSION INFO ----------
+                ID: %s
+                Name: %s
+                Assigned UAV: %s
+                Status: %s
+                Waypoint Count: %d
+                Created At: %s
+                Updated At: %s\n
+                """.formatted(
+                mission.getId(),
+                mission.getName(),
+                mission.getAssignedUavId(),
+                mission.getMissionStatus(),
+                waypoints.size(),
+                mission.getCreatedAt(),
+                mission.getUpdatedAt()
+        ));
+
+        builder.append("---------- WAYPOINTS ----------%n".formatted());
+
+        for (Waypoint waypoint : waypoints){
+            builder.append("[%d] %s | Lat: %.6f | Lon: %.6f | Alt: %.1f m%n".formatted(
+                    waypoint.getSequenceNumber(),
+                    waypoint.getId(),
+                    waypoint.getLatitude(),
+                    waypoint.getLongitude(),
+                    waypoint.getTargetAltitudeMeters()
+            ));
+        }
+
+        return builder.toString();
     }
 
     private static String formatTelemetryInfo(TelemetryData telemetryData) {
