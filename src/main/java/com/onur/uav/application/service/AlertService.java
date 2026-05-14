@@ -34,7 +34,7 @@ public class AlertService {
     }
 
     private void checkLinkQuality(TelemetryData telemetryData, List<Alert> alerts){
-        if(telemetryData.getLinkQualityPercentage() < LOW_BATTERY_THRESHOLD){
+        if(telemetryData.getLinkQualityPercentage() < LOW_LINK_QUALITY_THRESHOLD){
             addAlert(
                     alerts,
                     AlertType.LINK_QUALITY_LOW,
@@ -50,7 +50,7 @@ public class AlertService {
         if(gpsStatus == GpsStatus.WEAK){
             addAlert(
                     alerts,
-                    AlertType.GPS_SIGNAL_LOST,
+                    AlertType.GPS_SIGNAL_WEAK,
                     AlertSeverity.WARNING,
                     "Gps Signal is weak"
             );
