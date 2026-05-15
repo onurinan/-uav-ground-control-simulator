@@ -60,7 +60,7 @@ public class Waypoint {
 
     private void validateAltitude(double targetAltitudeMeters){
         if(targetAltitudeMeters < 0){
-            throw new IllegalArgumentException("Target Altitude can not be negative");
+            throw new IllegalArgumentException("Target altitude cannot be negative");
         }
     }
 
