@@ -60,7 +60,7 @@ public class MissionService {
 
     private void validateMission(Mission mission){
         if(mission == null){
-            throw new IllegalArgumentException("Misson cannot be null");
+            throw new IllegalArgumentException("Mission cannot be null");
         }
     }
 }
